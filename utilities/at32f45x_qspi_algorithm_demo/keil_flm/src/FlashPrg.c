@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to
-  * download from Artery official website is the copyrighted work of Artery.
-  * Artery authorizes customers to use, copy, and distribute the BSP
-  * software and its related documentation for the purpose of design and
-  * development in conjunction with Artery microcontrollers. Use of the
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: BSD-3-Clause
   *
   **************************************************************************
   */
@@ -34,8 +21,8 @@
   * @{
   */
 
-#define QSPIx  QSPI1
-#define QSPIx_MEM_BASE                   QSPI1_MEM_BASE
+#define QSPIx                            QSPI1
+#define QSPIx_MEM_BASE                   ((uint32_t)0x09000000)
 
 extern void qspi_gpio_slect(void);
 
@@ -291,6 +278,8 @@ int Init (unsigned long adr, unsigned long clk, unsigned long fnc)
 {
   init_clk();
   qspi_gpio_init();
+  CRM->apb2en_bit.scfgen = TRUE;
+  SCFG->cfg1_bit.swap_qspi = TRUE; //qspi1 memory address remap to 0x09000000
   qspi_cmd_init();
   custom_xip_enable_config();
   return (0);
@@ -395,6 +384,18 @@ unsigned long Verify(unsigned long adr, unsigned long sz, unsigned char *buf)
     buf += sizeof(uint8_t);
   }
   return (adr);
+}
+
+int BlankCheck(unsigned long adr, unsigned long sz, unsigned char pat)
+{
+  unsigned char* ptr = (unsigned char*)adr;
+  unsigned int i;
+  for(i = 0; i < sz; i++)
+  {
+    if(ptr[i] != pat) 
+      return (1);
+  }
+  return (0);
 }
 #endif
 

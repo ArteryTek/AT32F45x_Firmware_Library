@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to 
-  * download from Artery official website is the copyrighted work of Artery. 
-  * Artery authorizes customers to use, copy, and distribute the BSP 
-  * software and its related documentation for the purpose of design and 
-  * development in conjunction with Artery microcontrollers. Use of the 
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: BSD-3-Clause
   *
   **************************************************************************
   */
@@ -57,6 +44,16 @@ void can_reset(can_type* can_x)
   {
     crm_periph_reset(CRM_CAN1_PERIPH_RESET, TRUE);
     crm_periph_reset(CRM_CAN1_PERIPH_RESET, FALSE);
+  }
+  else if(can_x == CAN2)
+  {
+    crm_periph_reset(CRM_CAN2_PERIPH_RESET, TRUE);
+    crm_periph_reset(CRM_CAN2_PERIPH_RESET, FALSE);
+  }
+  else if(can_x == CAN3)
+  {
+    crm_periph_reset(CRM_CAN3_PERIPH_RESET, TRUE);
+    crm_periph_reset(CRM_CAN3_PERIPH_RESET, FALSE);
   }
 }
 
